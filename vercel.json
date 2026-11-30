@@ -1,24 +1,8 @@
 {
-  "builds": [
-    {
-      "src": "main.py",
-      "use": "@vercel/python@latest",
-      "config": {
-        "runtime": "python3.12"
-      }
+  "functions": {
+    "main.py": {
+      "maxDuration": 60,
+      "includeFiles": "frontend/**"
     }
-  ],
-  "routes": [
-    {
-      "src": "/static/(.*)",
-      "dest": "/frontend/$1",
-      "headers": {
-        "Cache-Control": "public, max-age=31536000, immutable"
-      }
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/main.py"
-    }
-  ]
+  }
 }
