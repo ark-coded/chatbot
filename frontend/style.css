@@ -45,7 +45,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 720px;
+    max-width: 80%;
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -78,7 +78,6 @@ header h1 {
     gap: 0.75rem;
     padding: 0.5rem 0;
     scroll-behavior: smooth;
-    align-items: center;
 }
 
 .chat-area::-webkit-scrollbar {
@@ -113,29 +112,9 @@ header h1 {
 
 .message.assistant {
     align-self: flex-start;
+    align-items: flex-start;
 }
 
-.message.assistant:first-child {
-    align-self: center;
-    transform: translateX(-35px);
-    max-width: 100%;
-    justify-content: center;
-}
-
-.message.assistant:first-child .avatar {
-    display: none;
-}
-
-.message.assistant:first-child .bubble {
-    text-align: center;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    padding: 1rem 0;
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.6;
-}
 
 .message .avatar {
     width: 28px;
@@ -166,6 +145,7 @@ header h1 {
     line-height: 1.6;
     white-space: pre-wrap;
     word-wrap: break-word;
+    text-align: left;
 }
 
 .message.user .bubble {
@@ -179,6 +159,7 @@ header h1 {
     border: 1px solid var(--border);
     border-bottom-left-radius: 0.25rem;
     box-shadow: 0 1px 3px var(--shadow);
+    text-align: left;
 }
 
 .bubble.streaming {
@@ -314,12 +295,7 @@ header h1 {
         height: calc(100vh - 2rem);
     }
 
-    /* Mobile welcome message */
-    .message.assistant:first-child .bubble {
-        font-size: 0.9375rem;
-        padding: 1.5rem 1rem;
-    }
-
+    
     header h1 {
         font-size: 1.25rem;
     }

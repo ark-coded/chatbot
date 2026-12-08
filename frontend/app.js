@@ -54,14 +54,12 @@ function setInputEnabled(enabled) {
 async function sendMessage(text) {
     if (isStreaming) return;
 
-    // Add user message
     addMessage("user", text);
     messageInput.value = "";
     messageInput.style.height = "auto";
     setInputEnabled(false);
     isStreaming = true;
 
-    // Create assistant message bubble for streaming
     const assistantBubble = addMessage("assistant", "", true);
 
     try {
@@ -152,7 +150,6 @@ async function clearSession() {
         console.warn("Clear session failed:", e);
     }
 
-    // Clear UI
     chatArea.innerHTML = "";
     addMessage("assistant", "Hey there! You can ask me anything about Arkaprabha Mallick.");
 }
@@ -162,7 +159,7 @@ function autoResizeTextarea() {
     messageInput.style.height = Math.min(messageInput.scrollHeight, 180) + "px";
 }
 
-// Event listeners
+
 inputForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const text = messageInput.value.trim();
@@ -196,6 +193,20 @@ fileInput.addEventListener("change", (e) => {
 
 clearBtn.addEventListener("click", clearSession);
 
-// Init
-updateSessionDisplay();
-messageInput.focus();
+
+function init() {
+    updateSessionDisplay();
+    messageInput.focus();
+
+
+    if (chatArea && chatArea.children.length === 0) {
+        addMessage("assistant", "Hey there! You can ask me anything about Arkaprabha Mallick.");
+    }
+}
+
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
